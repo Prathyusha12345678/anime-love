@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Anime Love Quest 💙</title>
+
+<style>
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #1a002b, #ff77aa);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', sans-serif;
+    overflow: hidden;
+    color: white;
+}
+
+.box {
+    background: rgba(0, 0, 0, 0.6);
+    padding: 30px;
+    border-radius: 25px;
+    width: 420px;
+    text-align: center;
+    box-shadow: 0 0 40px #ff77aa;
+    animation: fadeIn 1.2s ease;
+    z-index: 10;
+    position: relative;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.love-img {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    border: 5px solid #ff77aa;
+    box-shadow: 0 0 25px #ff77aa;
+    object-fit: cover;
+}
+
+input, button {
+    padding: 12px;
+    border-radius: 20px;
+    border: none;
+    margin: 8px;
+    font-size: 16px;
+}
+
+button {
+    background: linear-gradient(to right, #ff4081, #ff77aa);
+    color: white;
+    cursor: pointer;
+}
+
+.quiz {
+    background: rgba(255,255,255,0.1);
+    padding: 15px;
+    border-radius: 15px;
+    margin-top: 15px;
+}
+
+.letter {
+    background: rgba(255,255,255,0.12);
+    padding: 18px;
+    border-radius: 15px;
+    margin-top: 15px;
+    text-align: left;
+    line-height: 1.7;
+}
+
+.final-love {
+    font-size: 42px;
+    font-weight: bold;
+    color: #ff77aa;
+    margin-top: 20px;
+    text-shadow: 0 0 15px #ff77aa, 0 0 40px #ff4081;
+    animation: heartbeat 1.2s infinite;
+}
+
+@keyframes heartbeat {
+    0% { transform: scale(1); }
+    25% { transform: scale(1.1); }
+    50% { transform: scale(1); }
+    75% { transform: scale(1.15); }
+    100% { transform: scale(1); }
+}
+
+.heart {
+    position: absolute;
+    bottom: -20px;
+    font-size: 24px;
+    animation: float 6s linear infinite;
+}
+
+@keyframes float {
+    to { transform: translateY(-100vh); opacity: 0; }
+}
+
+.firework {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background: gold;
+    border-radius: 50%;
+    animation: explode 1s ease-out forwards;
+}
+
+@keyframes explode {
+    from { transform: scale(1); opacity: 1; }
+    to { transform: scale(6); opacity: 0; }
+}
+
+#noBtn {
+    position: absolute;
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 Tamil Love Song -->
+<audio id="music" loop>
+  <source src="WhatsApp Audio 2026-02-14 at 12.36.27 AM.mpeg" type="audio/mpeg">
+</audio>
+
+<div class="box" id="app">
+    <!-- 🌸 Anime / Ghibli style image -->
+    <img src="photo.jpg" class="love-img">
+    <h2>🔐 Love Password</h2>
+    <p>Hint: our bond 💙</p>
+    <input type="password" id="password" placeholder="Enter password">
+    <br>
+    <button onclick="unlock()">Unlock 💫</button>
+</div>
+
+<script>
+function unlock() {
+    const pass = document.getElementById("password").value;
+    if (pass.toLowerCase() === "love") {
+        document.getElementById("music").play();
+        valentineQuestion();
+    } else {
+        alert("Wrong password 😝");
+    }
+}
+
+/* 💖 VALENTINE QUESTION */
+function valentineQuestion() {
+    document.getElementById("app").innerHTML = `
+    <h2>💘 Will you be my Valentine?</h2>
+    <br>
+    <img src="photo.jpg" class="love-img">
+    
+    <button onclick="quiz1()">Yes 💙</button>
+    <button id="noBtn" onmouseover="moveNo()">No ❌</button>
+    `;
+}
+
+/* ❌ NO BUTTON RUNS AWAY */
+function moveNo() {
+    let btn = document.getElementById("noBtn");
+    btn.style.left = Math.random()*260 + "px";
+    btn.style.top = Math.random()*260 + "px";
+}
+
+/* 💙 QUIZ 1 */
+function quiz1() {
+    document.getElementById("app").innerHTML = `
+    <h2>💙 Quiz 1</h2>
+    <img src="photo.jpg" class="love-img">
+    <div class="quiz">
+    What does true love mean?
+    <br><br>
+    <button onclick="quiz2()">Trust 💖</button><br>
+    <button onclick="quiz2()">Care 🤍</button><br>
+    <button onclick="quiz2()">Both 💞</button>
+    </div>`;
+}
+
+/* 💙 QUIZ 2 */
+function quiz2() {
+    document.getElementById("app").innerHTML = `
+    <h2>💙 Quiz 2</h2>
+    <img src="photo.jpg" class="love-img">
+    <div class="quiz">
+    Love is strongest when?
+    <br><br>
+    <button onclick="quiz3()">In happiness 😊</button><br>
+    <button onclick="quiz3()">In problems 💪</button>
+    </div>`;
+}
+
+/* 💙 FINAL QUESTION */
+function quiz3() {
+    document.getElementById("app").innerHTML = `
+    <h2>💙 Final Question</h2>
+    <img src="photo.jpg" class="love-img">
+    <button onclick="finalLove()">YES 🫂💙</button>`;
+}
+
+/* 💙 LOVE SCREEN */
+function finalLove() {
+    document.getElementById("app").innerHTML = `
+    <img src="photo.jpg"class="love-img">
+    <h1>💙 Love You Forever 🫂</h1>
+    <button onclick="revealLetter()">💌 Reveal Secret Letter</button>`;
+    fireworks();
+}
+
+/* 💌 LETTER */
+function revealLetter() {
+    document.getElementById("app").innerHTML += `
+    <div class="letter">
+        <img src="photo.jpg" class="love-img">
+    <p><b>My Dear Pravin 💙,</b></p>
+    <p>You are my calm, my strength, my forever.</p>
+    <p>If love had a name, it would be you.</p>
+    <p><b>Always yours 🫂💙</b></p>
+    </div>
+    <button onclick="finalAnimation()">💖 Final Surprise</button>`;
+}
+
+/* 💖 FINAL */
+function finalAnimation() {
+    document.getElementById("app").innerHTML = `
+    <div class="final-love">I LOVE YOU 💙</div>
+    <p>Forever & Always 🫂</p>`;
+    fireworks();
+}
+
+/* 🎆 FIREWORKS */
+function fireworks() {
+    for (let i = 0; i < 30; i++) {
+        let f = document.createElement("div");
+        f.className = "firework";
+        f.style.left = Math.random()*100 + "vw";
+        f.style.top = Math.random()*100 + "vh";
+        document.body.appendChild(f);
+        setTimeout(() => f.remove(), 1000);
+    }
+}
+
+/* 💙 HEART RAIN */
+setInterval(() => {
+    let h = document.createElement("div");
+    h.className = "heart";
+    h.innerHTML = "💙";
+    h.style.left = Math.random()*100 + "vw";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),6000);
+}, 250);
+</script>
+
+</body>
+</html>
